@@ -1,0 +1,34 @@
+Version: 1.2
+
+PPU-d503c4971be59705c80e3d5bbca3f9d3b2cfcb49:    
+  "1P Zero Damage - Both Modes (1P 双模式受伤零掉血)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "同时屏蔽街机模式 (0x009513E8) 与崛起模式 (0x00951284) 的受击扣血计算，掉血量为 0 且不黑屏。"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x009513E8, 0xFC200090 ] # 街机模式: fadds f1, f1, f0 -> fmr f1, f0
+      - [ be32, 0x00951284, 0xFC000090 ] # 崛起模式: fadds f0, f1, f0 -> fmr f0, f0
+
+  "1P Keep Weapons on Hit (1P 挨打永久不掉武器)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "屏蔽受击清空当前武器槽函数 sub_951664 (0x00951664 -> blr)，保留初始化与切枪逻辑，不黑屏且挨打永久保留武器与等级。"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x00951664, 0x4E800020 ] # sub_951664 入口直接 blr 返回，阻止清空当前武器槽 ID
+      - [ be32, 0x00951858, 0x60000000 ] # 受击不清空当前武器等级 (nop 掉 loc_951840 内的 stw r3, 8(r9))
+
+  "1P No Hit-Stun (1P 受击无硬直)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "在 sub_1420AC (0x001422A4) 中跳过受击硬直动画，1P 射击正常且不黑屏。"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x001422A4, 0x48000014 ] # beq cr7, loc_1422B8 -> b loc_1422B8
