@@ -1,0 +1,108 @@
+Version: 1.2
+
+PPU-d503c4971be59705c80e3d5bbca3f9d3b2cfcb49:    
+  "1P Zero Damage - Both Modes (1P 双模式受伤零掉血)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "同时屏蔽街机模式 (0x009513E8) 与崛起模式 (0x00951284) 的受击扣血计算，掉血量为 0 且不黑屏。"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x009513E8, 0xFC200090 ] # 街机模式: fadds f1, f1, f0 -> fmr f1, f0
+      - [ be32, 0x00951284, 0xFC000090 ] # 崛起模式: fadds f0, f1, f0 -> fmr f0, f0
+
+  "1P Keep Weapons on Hit (1P 挨打永久不掉武器)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "1P 挨打永久不掉武器"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x00951664, 0x4E800020 ] # 受击不掉当前武器
+      - [ be32, 0x00951858, 0x60000000 ] # 受击/切枪不重置武器等级
+      - [ be32, 0x000C0D8C, 0x39290002 ] # 拾取同类武器直接升满级 (Lv.1 -> Lv.3)
+
+  "1P No Hit-Stun (1P 受击无硬直)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: cr7xiaoyu
+    Notes: "在 sub_1420AC (0x001422A4) 中跳过受击硬直动画，1P 射击正常且不黑屏。"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x001422A4, 0x48000014 ] # beq cr7, loc_1422B8 -> b loc_1422B8
+
+  "CHEAT:无限连跳":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "by Nuovaan"
+    Patch Version: 1.0
+    Notes: "无限连跳"
+    Patch:
+      - [ be32, 0x00951038, 0x60000000 ]
+
+  "CHEAT:绝对无敌(受伤一次后生效)":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "by Nuovaan"
+    Patch Version: 1.0
+    Notes: "绝对无敌(受伤一次后生效)"
+    Patch:
+      - [ be32, 0x00142E24, 0x60000000 ]
+
+  "CHEAT:连击积分加成槽持续时间不减":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "by Nuovaan"
+    Patch Version: 1.0
+    Notes: "连击积分加成槽持续时间不减"
+    Patch:
+      - [ be32, 0x000CC864, 0x38090000 ]
+
+  "CP获得倍率":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "cr7xiaoyu"
+    Patch Version: 2.2
+    Notes: "CP获得倍率"
+    Patch:
+      # 100x=0x1FFF0064 | 200x=0x1FFF00C8 | 500x=0x1FFF01F4
+      # --- sub_CEDA0 (直接增加总 CP) 100x [美版] ---
+      - [ be32, 0x000CEDF0, 0x1FFF0064 ] # mulli r31, r31, 100
+      - [ be32, 0x000CEDF4, 0x4800001C ] # b     0xCEE10
+      # 100x=0x1F7B0064 | 200x=0x1F7B00C8 | 500x=0x1F7B01F4
+      # --- sub_CEF08 (关卡内获取本关 CP) 100x [美版] ---
+      - [ be32, 0x000CEFC4, 0x1F7B0064 ] # mulli r27, r27, 100
+      - [ be32, 0x000CEFC8, 0x7D29DA14 ] # add   r9, r9, r27
+      - [ be32, 0x000CEFCC, 0xF93D0000 ] # std   r9, 0(r29)
+      - [ be32, 0x000CEFD0, 0x7FA95040 ] # cmpld cr7, r9, r10
+
+  "开场即绝对无敌":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "cr7xiaoyu"
+    Patch Version: 1.0
+    Notes: "无限跳 + 出场落地自动永久无敌（零闪烁、100%不误伤敌人/Boss）"
+    Patch:
+      # 美版：无限跳 + 出场落地自动永久无敌（零闪烁、100%不误伤敌人/Boss）
+      - [ be32, 0x009510D4, 0x60000000 ]
+      - [ be32, 0x009510D8, 0x60000000 ]
+      - [ be32, 0x009510DC, 0x60000000 ]
+      - [ be32, 0x009510E0, 0x4B79E570 ]
+
+  "自动蓄力":
+    Games:
+      "Hard Corps: Uprising":
+        NPUB30096: [ All ]
+    Author: "cr7xiaoyu"
+    Notes: "自动蓄力"
+    Patch Version: 1.1
+    Patch:
+      - [ be32, 0x000D49B0, 0x39290258 ]
