@@ -1,0 +1,63 @@
+Version: 1.2
+
+PPU-2acbe27fe13df4949a5837b5f93127713ee4c5db: # 请替换为你的《剑风无双》实际 PPU Hash
+  "永不断连 V4 (Infinite Combo - Full Lock)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "彻底锁定连击计时器为 10.0 秒并屏蔽上下两段清零，永不闪烁断连"
+    Patch Version: 2.0
+    Patch:
+      - [ be32, 0x0020A05C, 0x3C604974 ] # lis r3, 0x4974 (加载单精度浮点数 999424.0f)
+      - [ be32, 0x0020A060, 0x90640000 ] # stw r3, 0(r4)   (写入玩家连击计时器 0xDE8)
+      - [ be32, 0x0020A064, 0x60000000 ] # nop
+      - [ be32, 0x0021CA0C, 0x4800001C ] # b loc_21CA28    (跳过清零分支)
+      - [ be32, 0x0021CA20, 0x60000000 ] # nop             (屏蔽 sth r4, 0xD54(r3))
+      - [ be32, 0x0021CA30, 0x60000000 ] # nop             (禁止扣减维持时间)
+
+  "连击倍率增长 x5 (Combo Multiplier x5)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "每次攻击命中增加 5 连击 (修改末尾 0005 可自定义倍率，如 000A 为 10 倍)"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x0020A024, 0x30C60005 ] # addic r6, r6, 5 (玩家总连击 +5)
+      - [ be32, 0x00209FC8, 0x31080005 ] # addic r8, r8, 5 (敌人受击连击 +5)
+
+  "狂乱槽与必杀槽倍率 x3 (Frenzy & Death Blow Gauge x3)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: 普通状态与狂乱状态下攻击命中均可获得 3 倍能量，狂乱中砍 Boss 也能秒攒必杀
+    Patch Version: 1.1
+    Patch:
+      - [ be32, 0x00209D98, 0x60000000 ] # nop (解除狂乱状态下受击不涨槽的限制)
+      - [ be32, 0x00209DD4, 0x60000000 ] # nop (无视条件进入倍率加成)
+      - [ be32, 0x00209DE4, 0x60000000 ] # nop
+      - [ be32, 0x00209DF4, 0xEC41082A ] # fadds f2, f1, f1 (2x 增量)
+      - [ be32, 0x00209DF8, 0x60000000 ] # nop
+      - [ be32, 0x00209DFC, 0xEC21102A ] # fadds f1, f1, f2 (3x 增量)
+
+  "受击硬直/霸体快速恢复 (Instant Poise & Stagger Recovery)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "霸体与受击硬直恢复条直接填满上限，大幅减少硬直时间"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x00209F00, 0xFC401890 ] # fmr f2, f3 (直接将恢复进度设为上限值 f3)
+
+  "商店买东西不扣钱":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "商店买东西不扣钱"
+    Patch Version: "1.0"
+    Patch:
+      - [ be32, 0x0016CE44, 0x60000000 ]

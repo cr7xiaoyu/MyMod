@@ -1,0 +1,48 @@
+Version: 1.2
+
+PPU-2acbe27fe13df4949a5837b5f93127713ee4c5db: # 请替换为你的《剑风无双》实际 PPU Hash
+  "永不断连 (Infinite Combo Timer)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "连击倒计时永不衰减，受击或过场动画也不会清零连击数"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x0021CA20, 0x60000000 ] # nop (取消清零 0xD54)
+      - [ be32, 0x0021CA34, 0x60000000 ] # nop (取消扣减连击维持计时器)
+
+  "连击倍率增长 x5 (Combo Multiplier x5)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "每次攻击命中增加 5 连击 (修改末尾 0005 可自定义倍率，如 000A 为 10 倍)"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x0020A024, 0x30C60005 ] # addic r6, r6, 5 (玩家总连击 +5)
+      - [ be32, 0x00209FC8, 0x31080005 ] # addic r8, r8, 5 (敌人受击连击 +5)
+
+  "必杀槽/狂乱槽倍率增长 x3 (Frenzy & Musou Gauge Gain x3)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "攻击命中获取必杀与狂乱槽能量提升为 3 倍"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x00209DD4, 0x60000000 ] # nop (无视条件直接进入倍率加成)
+      - [ be32, 0x00209DE4, 0x60000000 ] # nop
+      - [ be32, 0x00209DF4, 0xEC41082A ] # fadds f2, f1, f1 (f2 = 2x 增量)
+      - [ be32, 0x00209DF8, 0x60000000 ] # nop
+      - [ be32, 0x00209DFC, 0xEC21102A ] # fadds f1, f1, f2 (f1 = 3x 增量)
+
+  "受击硬直/霸体快速恢复 (Instant Poise & Stagger Recovery)":
+    Games:
+      "Berserk and the Band of the Hawk":
+        NPJB00818: [ 01.04 ]
+    Author: "cr7xiaoyu"
+    Notes: "霸体与受击硬直恢复条直接填满上限，大幅减少硬直时间"
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x00209F00, 0xFC401890 ] # fmr f2, f3 (直接将恢复进度设为上限值 f3)
