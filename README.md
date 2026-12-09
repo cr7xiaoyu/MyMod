@@ -22,3 +22,4 @@ PS2 PS3 XBOX360 cheats
 - [战国无双2猛将传 日版/汉化版](PS2/SLPM-67014_6DEAEFEA.pnach)
 - [真三国无双1 日版](PS2/SLPM-62005_5A63669B.pnach)
 - [真三国无双1 繁中](PS2/SLPM-62005_04A4489E.pnach)
+- [黑客帝国 尼奥之路 亚洲版](PS2/SLAJ-25072_52514191.pnach)
