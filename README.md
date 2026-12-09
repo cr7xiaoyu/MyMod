@@ -6,11 +6,12 @@ PS2 PS3 XBOX360 cheats
 - [战国无双2猛将传 日文版](XBOX360/4B4F07D5.patch.toml)
 
 ## PS3
-- [战国无双2猛将传 日版 汉化版](PS3/imported_patch-Z52M-JP-1.5.yml)
+- [战国无双2猛将传 日版 汉化版](PS3/imported_patch-Z52M-JP-1.6.yml)
 - [战国无双3Z 日版 汉化版](PS3/imported_patch-Z53Z-JP-1.4.yml)     <--任意关卡过关自动获得秘武
 - [Hard Corps Uprising 美版 汉化版](PS3/imported_patch-HardCorpsUprising-美版-汉化版-1.1.yml)
 - [GundamMusou3 日版 汉化版](PS3/imported_patch-GundamMusou3-日版-汉化版-1.4.yml)
 - [剑风无双 日版 汉化版](PS3/imported_patch-剑风无双-日版-1.2.yml)
+- [战国无双2帝国 日版](PS3/imported_patch-Z52M-E-JP-1.1.yml)
 
 ## PS2
 - [真魂斗罗 日版](PS2/SLPM-62247_0AE42E34.pnach)
