@@ -1,0 +1,24 @@
+// 1. 1P 独占无敌（不影响敌人与友军）
+patch=1,EE,20141010,extended,10000074
+
+// 2. 1P 独占一击必杀（敌人无法秒杀玩家）
+patch=1,EE,201AB854,extended,3C0147C3
+patch=1,EE,201AB8B4,extended,44810000
+
+// 3. 1P 独占无限弹夹子弹（不消耗当前弹夹，敌人仍正常消耗）
+patch=1,EE,202DE35C,extended,10000006
+
+// 4. 全段落/全关卡解锁（含第 10、11 大关及最后隐藏彩蛋关）
+patch=1,EE,20293C78,extended,10000009
+patch=1,EE,20293C94,extended,00000000
+patch=1,EE,20293B90,extended,1000001D
+patch=1,EE,20293BB4,extended,00000000
+patch=1,EE,20293BF8,extended,1000FFF5
+
+// 5. 解锁官方秘技菜单与所有隐藏奖励/花絮
+patch=1,EE,204665C8,extended,00000001
+patch=1,EE,20465DCC,extended,00000001
+
+// 6. 解锁全部升级技能与招式树（如需自己体验升级过程，可注释掉这两行）
+patch=1,EE,20469104,extended,00000001
+patch=1,EE,2046912C,extended,00000001
