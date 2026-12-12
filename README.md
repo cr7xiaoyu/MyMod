@@ -12,6 +12,7 @@ PS2 PS3 XBOX360 cheats
 - [GundamMusou3 日版 汉化版](PS3/imported_patch-GundamMusou3-日版-汉化版-1.4.yml)
 - [剑风无双 日版 汉化版](PS3/imported_patch-剑风无双-日版-1.2.yml)
 - [战国无双2帝国 日版](PS3/imported_patch-Z52M-E-JP-1.1.yml)
+- [真三国无双6本传 亚洲版](PS3/imported_patch-356-Asia-1.3.yml)
 
 ## PS2
 - [真魂斗罗 日版](PS2/SLPM-62247_0AE42E34.pnach)
